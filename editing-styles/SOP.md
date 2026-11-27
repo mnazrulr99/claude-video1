@@ -158,7 +158,7 @@
 
 ⛔ **G4:** 🧑 pengguna "OK" pelan (termasuk pilihan transition & SFX — boleh tukar ikut kod, cth. "#2 guna Alternatif 1"). Komen → betulkan → hantar semula. **Jangan render sebelum OK** (R29).
 
-## Fasa 5 — Render PREVIEW + pakej klien 🤖
+## Fasa 5 — Render (lalai R93: FULL terus tanpa watermark; PREVIEW + pakej klien hanya jika pengguna minta) 🤖
 
 1. Render penuh (ffmpeg + HyperFrames); kelantangan **−13 hingga −14 LUFS** (R14).
 2. **QC wajib: Lampiran C1** — semua kotak mesti ditanda sebelum preview dihantar.

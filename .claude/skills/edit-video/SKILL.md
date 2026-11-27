@@ -37,7 +37,7 @@ Balas dalam **Bahasa Melayu santai & mesra**. Pengguna **tidak guna sebarang app
     **Hook lalai:** ayat punchline terus di 0 s (buang mukadimah) + colour bars & beep ±1 s jika ada punchline (R45, R46).
     **Suara asal** — tiada denoise & tiada percepat (R61; 1.1× hanya jika diminta). Filter warna ringan sahaja (R64). Grafik: skrip italic + bulat tebal, warna **kontras** dengan produk, sticker pill putih (R50–R52).
     Transition kreatif tidak wajib (R53). UGC bercakap: tiada BGM secara lalai (R55).
-7. **Aliran kelulusan (R29):** storyboard + papan layout (sebelum render) → pengguna OK → render **PREVIEW** (Langkah 4b) →
+7. **Aliran kelulusan (R29):** storyboard + papan layout (sebelum render) → pengguna OK → **render FULL terus** (R93; PREVIEW Langkah 4b hanya jika diminta) →
    klien semak → feedback/ulang → klien OK → render **FINAL**. Jangan langkau pintu kelulusan.
 
 ## Langkah 0.5 — Semak persekitaran (cloud atau komputer pengguna)
@@ -142,7 +142,7 @@ Hantar kepada pengguna (SendUserFile, display render). **Tunggu komen; ulang seh
 **Semak sebelum hantar:** beberapa frame (caption tak terpotong, dalam zon selamat TikTok), loudness, sync caption.
 Hantar video siap + teks kredit BGM (jika perlu).
 
-## Langkah 4b — Preview untuk klien (WAJIB, R22)
+## Langkah 4b — Preview untuk klien (HANYA jika pengguna minta — lalai R93: render FULL terus)
 
 1. Selepas render (dan semakan dalaman), hasilkan pakej klien dalam `output/<job>/`:
    - `python3 -I tools/client_preview.py <render>.mp4 output/<job>/<job>-PREVIEW-v<n>.mp4` (540p, watermark SATU perkataan "PREVIEW" di tengah sahaja, ±4 MB/50 s)
