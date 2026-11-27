@@ -38,4 +38,12 @@ D="$(cd "$(dirname "$0")" && pwd)"
 # Fon untuk caption/title
 fc-list 2>/dev/null | grep -qi "Inter" && ok "Fon Inter" || echo "  ⚠️  Fon Inter tiada — guna fon tebal lain (cth. Arial Black / DejaVu Sans Bold)"
 
+# Fon TikTok Sans (subtitle gaya waterpark Mekyun, R92) — dalam repo; muat turun semula jika hilang (OFL)
+if [ ! -f "$D/fonts/TikTokSans-VF.ttf" ]; then
+  mkdir -p "$D/fonts"
+  curl -sSL -o "$D/fonts/TikTokSans-VF.ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/tiktoksans/TikTokSans%5Bopsz,slnt,wdth,wght%5D.ttf" 2>/dev/null
+fi
+[ -s "$D/fonts/TikTokSans-VF.ttf" ] && ok "Fon TikTok Sans (gaya waterpark Mekyun)" || bad "tools/fonts/TikTokSans-VF.ttf tiada"
+fc-list 2>/dev/null | grep -qi "Noto Color Emoji" && ok "Fon emoji (Noto Color Emoji)" || echo "  ⚠️  Noto Color Emoji tiada — emoji dalam subtitle tak dapat dilukis (apt-get install fonts-noto-color-emoji)"
+
 [ "$MISSING" = 0 ] && echo "== SEMUA SEDIA ✅ ==" || echo "== Ada yang belum sedia ❌ (lihat di atas) =="

@@ -29,7 +29,8 @@ Balas dalam **Bahasa Melayu santai & mesra**. Pengguna **tidak guna sebarang app
    Selepas pengguna pilih trim → `tools/transcript_pdf.py` → hantar **PDF transkrip** (R58) untuk semakan & pembetulan.
 3. **Pelan edit dalam jadual** `Saat | Layout | Visual | Kenapa`, visual bertukar setiap **2–4 s**. (R25)
 4. **Papan layout:** SATU imej mengandungi semua layout/babak (grid) — tunggu kelulusan sebelum render. (R26)
-5. Caption **1–3 perkataan**; perkataan penting **dibesarkan masa close-up**. (R27) Caption ikut transkrip **verbatim** yang disemak —
+5. **Jika pengguna sebut "subtitle gaya waterpark Mekyun"** → terus guna `tools/subtitle_waterpark.py` (R92, `editing-styles/sample-39/`): ayat penuh, TikTok Sans Bold ±38 px, ±75% dari atas — langkau soalan gaya caption (R72) dan peraturan 1–3 perkataan di bawah.
+   Selain itu: Caption **1–3 perkataan**; perkataan penting **dibesarkan masa close-up**. (R27) Caption ikut transkrip **verbatim** yang disemak —
    Whisper `ms` menterjemah slang/English ("worth it"→"berbaloi", "korang"→"anda"); betulkan sebelum storyboard. (R54)
 6. **Lalai: video BERSIH tanpa SFX & BGM** + jadual masa momen SFX (title utama + penutup) untuk pengguna tambah sendiri (R65, R66). Jika diminta SFX: jarang, tiada whoosh setiap cut (R48).
 6b. **Hook mesti lulus ujian R56:** sangat menarik (berhenti scroll < 3 s) **dan** berkait terus dengan isi video; cadang 2–3 calon + sebab. Hook "borrowed viral + jambatan visual" (R91: objek kesinambungan / soalan→jawapan / match cut) → **tanya pengguna dulu** nak guna atau tidak; jangan lalai. Jambatan tanpa kaitan visual = X14 (ditolak).

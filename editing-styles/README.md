@@ -164,6 +164,7 @@ Pilihan pengguna: _(belum dipilih)_
 | **Sample 36** | Gerai matcha (Hirono) — **hook klip konsert viral → "telefon portal"** (objek kesinambungan) ke gerai, callback sorakan peminat, cawan berjenama ke lensa | [sample-36/](sample-36/README.md) |
 | **Sample 37** | Pelukis (@vietney.artist) — **hook soalan "what is bro filming 💀"** → jawapan = makro lukisan → pull-back reveal, satu take | [sample-37/](sample-37/README.md) |
 | **Sample 38** | Restoran taco (siri S35) — **hook jatuh ke air → match cut "jatuh" ke daging jatuh atas griddle**, lagu berlirik masuk pada potongan, bina taco bowl | [sample-38/](sample-38/README.md) |
+| **Sample 39** | **Subtitle "gaya waterpark Mekyun"** (vlog lifestyle) — TikTok Sans Bold ±38 px putih + bayang lembut, ayat penuh 1–2 baris seimbang, emoji hujung, ±75% dari atas; label produk italic atas. Tool: `tools/subtitle_waterpark.py` (R92) | [sample-39/](sample-39/README.md) |
 
 ### Nama fail dalam Google Drive ≠ nombor Sample dalam repo
 
