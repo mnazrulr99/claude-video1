@@ -11,7 +11,7 @@ Bakar subtitle ayat penuh gaya vlog Mekyun (video Escape Park) atas mana-mana vi
 
 Guna:
   python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --srt subtitle.srt [--labels labels.json] [--loudnorm]
-  python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --json subs.json        # [[mula, tamat, "teks"], ...]
+  python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --json subs.json        # [[mula, tamat, "teks", (pilihan) y_pusat], ...]
   python3 -I tools/subtitle_waterpark.py --preview frame.png "Teks contoh 🥰" preview.png   # mock-up satu frame
 
 labels.json: [[mula, tamat, ["Baris 1", "baris 2"], y_pecahan], ...]   cth. [[52.2, 57.0, ["Glade Luxury Spa Collection", "Scented Gel"], 0.13]]
@@ -27,7 +27,7 @@ FONT = os.path.join(HERE, "fonts", "TikTokSans-VF.ttf")          # OFL, github.c
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 # ---- spec gaya (lebar rujukan 1080) ----
-SIZE, WEIGHT, Y_CENTER, MAX_W, LINE_H = 38, 700, 0.752, int(os.environ.get("SUB_MAX_W", 860)), 1.45   # SUB_MAX_W: had lebar baris (zon selamat TikTok/Reels)
+SIZE, WEIGHT, Y_CENTER, MAX_W, LINE_H = 38, 700, float(os.environ.get("SUB_Y_CENTER", 0.752)), int(os.environ.get("SUB_MAX_W", 860)), 1.45   # SUB_MAX_W: had lebar baris (zon selamat TikTok/Reels)
 
 
 def font(sz, wt=WEIGHT, slant=0):
@@ -111,10 +111,10 @@ def draw_line(im, x, y, t, f, sz, stroke):
             d.text((x, y), s, font=f, fill="white", stroke_width=stroke, stroke_fill="black"); x += d.textlength(s, font=f)
 
 
-def subtitle(im, text, scale=1.0):
+def subtitle(im, text, scale=1.0, yc=None):
     sz = round(SIZE * scale); f = font(sz); d = ImageDraw.Draw(im)
     lines = wrap_balanced(d, text, f, sz, MAX_W * scale); lh = int(sz * LINE_H)
-    y0 = int(im.height * Y_CENTER) - lh * len(lines) // 2
+    y0 = int(im.height * (Y_CENTER if yc is None else yc)) - lh * len(lines) // 2
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for i, l in enumerate(lines):
         w = width(d, l, f, sz)
@@ -171,7 +171,7 @@ def main():
     for kind, items in (("s", subs), ("l", labs)):
         for it in items:
             im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            subtitle(im, it[2], sc) if kind == "s" else label(im, it[2], it[3], sc)
+            subtitle(im, it[2], sc, it[3] if len(it) > 3 else None) if kind == "s" else label(im, it[2], it[3], sc)
             f = os.path.join(tmp, f"{kind}{k:03d}.png"); im.save(f); k += 1
             inputs += ["-i", f]
             fc.append(f"[{last}][{k}:v]overlay=0:0:enable='between(t,{it[0]:.3f},{it[1]:.3f})'[o{k}]"); last = f"o{k}"
