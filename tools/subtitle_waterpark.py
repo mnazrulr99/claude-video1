@@ -91,6 +91,8 @@ def wrap_greedy(d, words, f, sz, maxw):
 
 
 def wrap_balanced(d, t, f, sz, maxw):
+    if "\n" in t:   # pecahan baris manual (cth. nama produk ikut susunan klien)
+        return [x.strip() for x in t.split("\n")]
     if width(d, t, f, sz) <= maxw:
         return [t]
     words = tokens(t); best = None
