@@ -27,7 +27,7 @@ FONT = os.path.join(HERE, "fonts", "TikTokSans-VF.ttf")          # OFL, github.c
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 # ---- spec gaya (lebar rujukan 1080) ----
-SIZE, WEIGHT, Y_CENTER, MAX_W, LINE_H = 38, 700, 0.752, 860, 1.45
+SIZE, WEIGHT, Y_CENTER, MAX_W, LINE_H = 38, 700, 0.752, int(os.environ.get("SUB_MAX_W", 860)), 1.45   # SUB_MAX_W: had lebar baris (zon selamat TikTok/Reels)
 
 
 def font(sz, wt=WEIGHT, slant=0):
