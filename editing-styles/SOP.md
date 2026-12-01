@@ -366,7 +366,7 @@ UGC: hard cut dominan, 0–1 transition kreatif · Acara: lebih banyak dibenarka
 | S16 | `ding-2nada.wav` ★ | Ding loceng 2 nada, gema panjang (1.3 s, ±1.6/2.1 kHz) | **Super/title penutup** (cth. tagline akhir) (job NIVEA × Mekyun) |
 
 Prinsip: **R48** — SFX jarang & bermakna (±1 setiap 6–8 s), tiada whoosh pada setiap cut · Acara: tiada SFX transition (R36).
-SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **utamakan ★ bila sesuai**.
+SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna, sumber: pustaka SFX CapCut** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **utamakan ★ bila sesuai**. **Jika tak pasti** (SFX mana sesuai, boleh guna untuk klien/platform mana, atau perlu SFX lain) → **tanya pengguna dulu** (arahan pengguna 2026-12-01).
 Aras campuran yang terbukti dalam job NIVEA (ucapan −14 LUFS): `volume` pop −8 dB, whoosh −8 dB, ding −4 dB pada fail ★ ini (sama dengan −12/−14/−10 dB pada fail asal pengguna) — puncak SFX ≤ puncak suara.
 Jika pengguna ada pustaka SFX berlesen, letak dalam `tools/sfx/` dan tambah dalam jadual ini.
 
