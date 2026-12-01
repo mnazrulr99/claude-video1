@@ -180,7 +180,7 @@ Hantar video siap + teks kredit BGM (jika perlu).
   - Kelantangan: **loudnorm dua laluan** ke −14 LUFS (R14):
     `ffmpeg -i in.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -` → guna nilai measured_* dalam laluan kedua (`linear=true`).
   - Nama presenter: tanya/sahkan; jangan teka "akak" (R15).
-- **SFX:** `tools/sfx/` (whoosh, pop, ding, sparkle, impact, chime — disintesis ffmpeg, puncak −6 dB, guna `data-volume` 0.35–0.6).
+- **SFX:** `tools/sfx/` — asas disintesis ffmpeg (whoosh, pop, ding, sparkle, impact, chime; puncak −6 dB, guna `data-volume` 0.35–0.6) + **SFX pengguna ★ `pop-ringan` (callout), `whoosh-bass` (zoom produk), `ding-2nada` (super penutup)** — utamakan ★ (SOP Lampiran D2, S14–S16).
 - **HyperFrames:** setiap `<audio>`/`<video>` **mesti ada `id`** (tanpa id → SENYAP dalam render). Klip audio tak boleh melepasi
   `data-duration` root. Amaran `nested_structure_needs_subcomposition` boleh diabaikan.
 - Semak dengan `npx hyperframes lint` (0 error) dan `npx hyperframes snapshot --at ...` (lihat contact sheet) **sebelum** render.

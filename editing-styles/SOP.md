@@ -361,9 +361,14 @@ UGC: hard cut dominan, 0–1 transition kreatif · Acara: lebih banyak dibenarka
 | S11 | `click.wav` | Klik | Kursor/search-bar (R18), typewriter |
 | S12 | `paper-rip.wav` | Koyak kertas | Transition paper rip (T12) |
 | S13 | `tinggg.wav` | Loceng nyaring "Tinggg!!" (C7, dengung ±1 s) | Penutup ganti ding (job herba-headspa); beri hitam ±0.9 s |
+| S14 | `pop-ringan.wav` ★ | Pop pendek ringan (0.2 s, ±820 Hz) | **Setiap callout/pill/super muncul** — pilihan pengguna (job NIVEA × Mekyun) |
+| S15 | `whoosh-bass.wav` ★ | Whoosh berdesir + bass (0.78 s) | **Zoom/push-in ke produk**, mula ±0.05 s sebelum gerakan (job NIVEA × Mekyun) |
+| S16 | `ding-2nada.wav` ★ | Ding loceng 2 nada, gema panjang (1.3 s, ±1.6/2.1 kHz) | **Super/title penutup** (cth. tagline akhir) (job NIVEA × Mekyun) |
 
 Prinsip: **R48** — SFX jarang & bermakna (±1 setiap 6–8 s), tiada whoosh pada setiap cut · Acara: tiada SFX transition (R36).
-SFX disintesis sendiri (asas). Jika pengguna ada pustaka SFX berlesen, letak dalam `tools/sfx/` dan tambah dalam jadual ini.
+SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **utamakan ★ bila sesuai**.
+Aras campuran yang terbukti dalam job NIVEA (ucapan −14 LUFS): `volume` pop −8 dB, whoosh −8 dB, ding −4 dB pada fail ★ ini (sama dengan −12/−14/−10 dB pada fail asal pengguna) — puncak SFX ≤ puncak suara.
+Jika pengguna ada pustaka SFX berlesen, letak dalam `tools/sfx/` dan tambah dalam jadual ini.
 
 ### D3. Format wajib dalam pelan edit (Fasa 4)
 
