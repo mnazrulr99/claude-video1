@@ -134,7 +134,7 @@ Fail ini ialah **ingatan pembelajaran** Claude untuk editing video pengguna. Ia 
 
 ## 📝 Nota (bukan peraturan)
 
-- **SFX pengguna ★ (S14–S18: `pop-ringan`, `whoosh-bass`, `ding-2nada`, `ting-magik`, `shimmer`) berasal dari pustaka SFX CapCut** (S17–S18 ditambah 2026-12-01, job Ayam Brand × Mekyun — pengguna pilih bakar 3 SFX: shimmer di hook reveal, pop pada gambar, ting penutup) — disimpan dalam `tools/sfx/` (SOP Lampiran D2). Pengguna minta: **jika Claude tak pasti tentang SFX ini (pemilihan, kesesuaian, atau penggunaan untuk klien/platform), tanya pengguna dulu**. (Arahan pengguna 2026-12-01, job NIVEA × Mekyun)
+- **SFX pengguna ★ (S14–S18: `pop-ringan`, `whoosh-bass`, `ding-2nada`, `wow`, `shimmer`) berasal dari pustaka SFX CapCut** (S17–S18 ditambah 2026-12-01, job Ayam Brand × Mekyun — akhirnya hanya shimmer di hook + pop pada gambar; S17 ialah suara **"woww"**, Claude tersilap label sebagai "ting" kerana menilai dari frekuensi sahaja → **SFX baharu: tanya pengguna nama/jenis bunyi sebelum label**, Claude tak boleh dengar) — disimpan dalam `tools/sfx/` (SOP Lampiran D2). Pengguna minta: **jika Claude tak pasti tentang SFX ini (pemilihan, kesesuaian, atau penggunaan untuk klien/platform), tanya pengguna dulu**. (Arahan pengguna 2026-12-01, job NIVEA × Mekyun)
 - **Kreativiti Claude digalakkan:** gaya dalam Sample 1–6 ialah rujukan, bukan templat tegar. Selagi Peraturan Diterima (terutama R1, R13, R16, R21) dipatuhi, Claude boleh cadang idea grafik/transition/effect baharu yang sesuai dengan video — tunjuk dalam storyboard untuk keputusan pengguna (R2/R3).
 
 - **Jumlah grafik fleksibel** — pengguna suka dua-dua (±5 grafik/45 s atau ±9 grafik/52 s). Claude tentukan ikut kandungan dan tunjuk dalam storyboard. (/compare-learnedit periuk item 8)
