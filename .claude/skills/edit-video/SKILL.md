@@ -9,6 +9,21 @@ Input: `$ARGUMENTS` (link Google Drive / laluan fail video raw, pilihan: nama ga
 
 Balas dalam **Bahasa Melayu santai & mesra**. Pengguna **tidak guna sebarang app editing** — Claude render terus.
 
+## ↪ Sambung dari handoff CapCut (jika `$ARGUMENTS` sebut "sambung" / "handoff" / nama job dalam `handoff/`)
+
+Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit.py`), kemudian sambung di sini
+(telefon / cloud). PC tolak pakej ke **`handoff/<job>/`** dalam repo ini:
+1. `git pull`, kemudian baca **`handoff/<job>/HANDOFF.md` sahaja dahulu** — ringkasan, link raw Drive, perubahan manual
+   pengguna dalam CapCut, dan cara bina semula.
+2. **Jangan mula dari kosong** (langkau Fasa analisis/cadang gaya/hook — semua dah diputuskan & diluluskan di PC).
+   `timeline.json` = plan sedia render (saat timeline); `capcut-now.json` = isi sebenar CapCut, **menang jika berbeza**.
+3. Muat turun raw dari `raw_url` (Langkah 1) → bina `base.mp4` dari `clips` + `zoom` (formula dalam HANDOFF.md) →
+   overlay ikut `timeline.json` dan `style.json` (HyperFrames, Langkah 4). Hasil mesti nampak sama dengan `preview-540p.mp4`.
+4. Kemudian buat **permintaan baru** pengguna (tambah/ubah). Peraturan dalam HANDOFF.md + `style.json` mengatasi lalai
+   skill ini untuk job tersebut (cth. tiada BGM, ending ting + hitam, subtitle 3 perkataan).
+5. Jika tiada `raw_url`: minta pengguna upload raw ke Google Drive (*Anyone with the link*) dan hantar link.
+6. Hantar hasil sebagai `output/<job>/<job>-FINAL.mp4` (SendUserFile). Pengguna boleh guna terus atau import ke CapCut telefon.
+
 ## Langkah 0 — Baca rujukan dahulu (WAJIB)
 
 **Ikut `editing-styles/SOP.md` (Fasa 0–8 + pintu kelulusan G1–G6).** Langkah di bawah ialah butiran teknikal setiap fasa.
