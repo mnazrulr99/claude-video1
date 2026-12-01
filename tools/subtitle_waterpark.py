@@ -56,7 +56,15 @@ def runs(t):
 
 
 _EF = None
+_EC = {}
 def emoji_img(cluster, sz):
+    if (cluster, sz) in _EC:
+        return _EC[(cluster, sz)]
+    _EC[(cluster, sz)] = _emoji_img(cluster, sz)
+    return _EC[(cluster, sz)]
+
+
+def _emoji_img(cluster, sz):
     global _EF
     if _EF is None:
         _EF = ImageFont.truetype(EMOJI, 109)
@@ -65,8 +73,20 @@ def emoji_img(cluster, sz):
     return im.resize((max(1, int(im.width * sz / max(1, im.height))), sz))
 
 
+def clusters(run):
+    """Pecah satu larian emoji kepada emoji individu (kekalkan urutan ZWJ / FE0F / ton kulit)."""
+    out = []
+    for ch in run:
+        o = ord(ch)
+        if out and (o in (0x200D, 0xFE0F) or 0x1F3FB <= o <= 0x1F3FF or out[-1].endswith("\u200d")):
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
+
+
 def width(d, t, f, sz):
-    return sum((sz * 1.1 + 6) if e else d.textlength(s, font=f) for e, s in runs(t))
+    return sum(sum(emoji_img(c, int(sz * 1.05)).width + 8 for c in clusters(s)) if e else d.textlength(s, font=f) for e, s in runs(t))
 
 
 def tokens(t):
@@ -107,8 +127,9 @@ def wrap_balanced(d, t, f, sz, maxw):
 def draw_line(im, x, y, t, f, sz, stroke):
     d = ImageDraw.Draw(im)
     for e, s in runs(t):
-        if e:
-            ei = emoji_img(s, int(sz * 1.05)); im.paste(ei, (int(x + 3), int(y + sz * 0.05)), ei); x += sz * 1.1 + 6
+        if e:   # setiap emoji dilukis berasingan (dulu 2 emoji bersebelahan → emoji kedua terpotong)
+            for c in clusters(s):
+                ei = emoji_img(c, int(sz * 1.05)); im.paste(ei, (int(x + 4), int(y + sz * 0.05)), ei); x += ei.width + 8
         else:
             d.text((x, y), s, font=f, fill="white", stroke_width=stroke, stroke_fill="black"); x += d.textlength(s, font=f)
 
