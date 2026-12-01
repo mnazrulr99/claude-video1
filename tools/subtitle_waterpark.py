@@ -113,6 +113,7 @@ def draw_line(im, x, y, t, f, sz, stroke):
             d.text((x, y), s, font=f, fill="white", stroke_width=stroke, stroke_fill="black"); x += d.textlength(s, font=f)
 
 
+CAP_LINES = os.environ.get("SUB_CAP_LINES") == "1"   # 1 = huruf besar pada huruf pertama setiap baris
 X_CENTER = float(os.environ.get("SUB_X_CENTER", 0.5))   # pecahan lebar; <0.5 = geser kiri jauh dari butang kanan TikTok/Reels
 
 
@@ -120,6 +121,8 @@ def subtitle(im, text, scale=1.0, yc=None, xc=None, maxw=None):
     sz = round(SIZE * scale); f = font(sz); d = ImageDraw.Draw(im)
     cx = im.width * (X_CENTER if xc is None else xc)
     lines = wrap_balanced(d, text, f, sz, (MAX_W if maxw is None else maxw) * scale); lh = int(sz * LINE_H)
+    if CAP_LINES:   # huruf pertama SETIAP baris huruf besar (pilihan pengguna, job Ayam Brand × Mekyun)
+        lines = [l[:1].upper() + l[1:] for l in lines]
     y0 = int(im.height * (Y_CENTER if yc is None else yc)) - lh * len(lines) // 2
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for i, l in enumerate(lines):
