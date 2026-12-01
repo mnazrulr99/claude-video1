@@ -364,10 +364,12 @@ UGC: hard cut dominan, 0–1 transition kreatif · Acara: lebih banyak dibenarka
 | S14 | `pop-ringan.wav` ★ | Pop pendek ringan (0.2 s, ±820 Hz) | **Setiap callout/pill/super muncul** — pilihan pengguna (job NIVEA × Mekyun) |
 | S15 | `whoosh-bass.wav` ★ | Whoosh berdesir + bass (0.78 s) | **Zoom/push-in ke produk**, mula ±0.05 s sebelum gerakan (job NIVEA × Mekyun) |
 | S16 | `ding-2nada.wav` ★ | Ding loceng 2 nada, gema panjang (1.3 s, ±1.6/2.1 kHz) | **Super/title penutup** (cth. tagline akhir) (job NIVEA × Mekyun) |
+| S17 | `ting-magik.wav` ★ | "Ting" loceng magik lembut, nada A (880/440 Hz), naik 0.14 s, gema panjang (1.8 s) | **Penutup di skrin hitam** — beri hitam ±1.5 s supaya gema habis (job Ayam Brand × Mekyun) |
+| S18 | `shimmer.wav` ★ | Shimmer/sparkle berkilau terang (±1.8/4.2 kHz), 1.9 s | **Reveal hasil/makanan siap** di hook, perlahan di bawah suara (job Ayam Brand × Mekyun) |
 
 Prinsip: **R48** — SFX jarang & bermakna (±1 setiap 6–8 s), tiada whoosh pada setiap cut · Acara: tiada SFX transition (R36).
-SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna, sumber: pustaka SFX CapCut** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **utamakan ★ bila sesuai**. **Jika tak pasti** (SFX mana sesuai, boleh guna untuk klien/platform mana, atau perlu SFX lain) → **tanya pengguna dulu** (arahan pengguna 2026-12-01).
-Aras campuran yang terbukti dalam job NIVEA (ucapan −14 LUFS): `volume` pop −8 dB, whoosh −8 dB, ding −4 dB pada fail ★ ini (sama dengan −12/−14/−10 dB pada fail asal pengguna) — puncak SFX ≤ puncak suara.
+SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna, sumber: pustaka SFX CapCut** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **★ S17–S18** juga dari pustaka SFX CapCut (fail video hitam 2-dalam-1 dari pengguna 2026-12-01, puncak −6 dBFS); **utamakan ★ bila sesuai**. **Jika tak pasti** (SFX mana sesuai, boleh guna untuk klien/platform mana, atau perlu SFX lain) → **tanya pengguna dulu** (arahan pengguna 2026-12-01).
+Aras campuran yang terbukti dalam job NIVEA (ucapan −14 LUFS): `volume` pop −8 dB, whoosh −8 dB, ding −4 dB pada fail ★ ini (sama dengan −12/−14/−10 dB pada fail asal pengguna) — puncak SFX ≤ puncak suara. Job Ayam Brand (ucapan −16 LUFS sebelum loudnorm): S18 shimmer ≈ −9 dB (puncak ±−15 dBFS, di bawah suara hook), S14 pop −8 dB, S17 ting ≈ 0 dB (puncak ±−6 dBFS, bersendirian di skrin hitam).
 Jika pengguna ada pustaka SFX berlesen, letak dalam `tools/sfx/` dan tambah dalam jadual ini.
 
 ### D3. Format wajib dalam pelan edit (Fasa 4)
