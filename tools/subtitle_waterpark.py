@@ -11,7 +11,7 @@ Bakar subtitle ayat penuh gaya vlog Mekyun (video Escape Park) atas mana-mana vi
 
 Guna:
   python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --srt subtitle.srt [--labels labels.json] [--loudnorm]
-  python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --json subs.json        # [[mula, tamat, "teks", (pilihan) y_pusat], ...]
+  python3 -I tools/subtitle_waterpark.py in.mp4 out.mp4 --json subs.json        # [[mula, tamat, "teks", (pilihan) y_pusat, x_pusat, lebar_maks_px], ...]
   python3 -I tools/subtitle_waterpark.py --preview frame.png "Teks contoh 🥰" preview.png   # mock-up satu frame
 
 labels.json: [[mula, tamat, ["Baris 1", "baris 2"], y_pecahan], ...]   cth. [[52.2, 57.0, ["Glade Luxury Spa Collection", "Scented Gel"], 0.13]]
@@ -113,18 +113,22 @@ def draw_line(im, x, y, t, f, sz, stroke):
             d.text((x, y), s, font=f, fill="white", stroke_width=stroke, stroke_fill="black"); x += d.textlength(s, font=f)
 
 
-def subtitle(im, text, scale=1.0, yc=None):
+X_CENTER = float(os.environ.get("SUB_X_CENTER", 0.5))   # pecahan lebar; <0.5 = geser kiri jauh dari butang kanan TikTok/Reels
+
+
+def subtitle(im, text, scale=1.0, yc=None, xc=None, maxw=None):
     sz = round(SIZE * scale); f = font(sz); d = ImageDraw.Draw(im)
-    lines = wrap_balanced(d, text, f, sz, MAX_W * scale); lh = int(sz * LINE_H)
+    cx = im.width * (X_CENTER if xc is None else xc)
+    lines = wrap_balanced(d, text, f, sz, (MAX_W if maxw is None else maxw) * scale); lh = int(sz * LINE_H)
     y0 = int(im.height * (Y_CENTER if yc is None else yc)) - lh * len(lines) // 2
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for i, l in enumerate(lines):
         w = width(d, l, f, sz)
-        sd.text(((im.width - w) / 2 + 1 * scale, y0 + i * lh + 2 * scale), "".join(c for c in l if not is_emo(c)),
+        sd.text((cx - w / 2 + 1 * scale, y0 + i * lh + 2 * scale), "".join(c for c in l if not is_emo(c)),
                 font=f, fill=(0, 0, 0, 200), stroke_width=max(1, round(2 * scale)), stroke_fill=(0, 0, 0, 200))
     sh = sh.filter(ImageFilter.GaussianBlur(2.5 * scale)); im.alpha_composite(sh)
     for i, l in enumerate(lines):
-        draw_line(im, (im.width - width(d, l, f, sz)) / 2, y0 + i * lh, l, f, sz, max(1, round(scale)))
+        draw_line(im, cx - width(d, l, f, sz) / 2, y0 + i * lh, l, f, sz, max(1, round(scale)))
     return lines
 
 
@@ -173,7 +177,7 @@ def main():
     for kind, items in (("s", subs), ("l", labs)):
         for it in items:
             im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            subtitle(im, it[2], sc, it[3] if len(it) > 3 else None) if kind == "s" else label(im, it[2], it[3], sc)
+            subtitle(im, it[2], sc, *(list(it[3:6]) + [None] * (3 - len(it[3:6])))) if kind == "s" else label(im, it[2], it[3], sc)
             f = os.path.join(tmp, f"{kind}{k:03d}.png"); im.save(f); k += 1
             inputs += ["-i", f]
             fc.append(f"[{last}][{k}:v]overlay=0:0:enable='between(t,{it[0]:.3f},{it[1]:.3f})'[o{k}]"); last = f"o{k}"
