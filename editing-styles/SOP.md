@@ -41,7 +41,7 @@
 | Video raw | ✅ | Link Google Drive (fail atau folder "Anyone with the link") / `input/<job>/` di desktop |
 | Nama job | ✅ | `periuk-yana` |
 | Jenis video | ✅ | UGC bercakap · faceless · review makanan · unboxing · servis/premis · skit+vlog · highlight acara |
-| Platform & format | ✅ | TikTok/Reels **9:16** · YouTube/FB **landscape** · kedua-dua (R30) |
+| **Video ni nak post di mana?** (platform & format) | ✅ **WAJIB TANYA setiap job (R95)** | TikTok · Instagram Reels · kedua-dua · YouTube/FB **landscape** (R30) — menentukan **zon selamat** (Lampiran B) & larangan platform (cth. **TikTok: tiada QR**, R96) |
 | Nama presenter/produk/brand | ✅ | Ejaan betul (R15) |
 | Harga / promo / CTA | Jika ada | "Tekan beg kuning", URL, WhatsApp |
 | Gambar produk (PNG), logo | Jika ada | Tiada → Claude potong dari video |
@@ -246,6 +246,11 @@
 | **Larangan** | **> 85%** | Jalur UI TikTok/Reels (deskripsi, butang) — **tiada teks** (X6) |
 | Sisi kanan | 85–100% lebar | Butang like/komen TikTok — elak teks penting |
 
+**Zon selamat piksel TikTok + Reels (R95, gabungan paling ketat, 1080×1920):** semua tulisan, subtitle, sticker, kad & gambar
+overlay dalam **x 60–960, y 270–1500**. Bucu kanan atas **tidak dijamin bebas** (ikon/teks platform). Semak dengan audit piksel
+(bbox legap setiap overlay PNG/subtitle), pengesan muka YuNet (0 frame bertindih sepanjang overlay muncul), dan mock storyboard
+dengan garis zon selamat. **TikTok: tiada QR code** (R96).
+
 ### Teks
 
 | Jenis | Saiz (lebar 1080) | Gaya |
@@ -278,6 +283,8 @@
 - [ ] Tiada teks dalam zon > 85% atau sisi kanan butang TikTok (X6)
 - [ ] Visual bertukar setiap 2–4 s; tiada babak statik terlalu lama (R25)
 - [ ] Tiada frame hitam/kosong/beku yang tak sengaja; transition tidak terpotong
+- [ ] **Semakan setiap frame (R94) — WAJIB sebelum tanya "nak render?":** `python3 -I tools/framecheck.py <draf> --bounds render.log --overlay <kawasan sticker> --expect-dup <frame dipegang> --contact <dir>` → **✅ LULUS**: tiada **frame tersesat** (1–2 frame dari syot lain di awal/hujung segmen — punca biasa: potongan dalaman raw dekat titik trim), tiada kelip A-B-A / overlay hilang 1 frame, tiada hitam/duplikat tak dijangka; setiap potongan bukan di sempadan segmen disahkan dengan contact sheet. Lapor angka kepada pengguna.
+- [ ] **Zon selamat platform (R95):** semua teks/sticker dalam x 60–960, y 270–1500; 0 bertindih muka; ikut platform yang pengguna sebut (TikTok: **tiada QR**, R96)
 
 **Teks**
 - [ ] Ejaan semua title/label/caption betul (X8); nama presenter/produk/brand tepat (R15)
@@ -305,6 +312,7 @@
 - [ ] Semua item feedback klien dalam `feedback.md` berstatus **selesai**
 - [ ] Resolusi penuh (1080×1920 / 1920×1080), fps betul, **TIADA watermark**
 - [ ] Ulang semakan pantas C1 (frame awal, tengah, akhir; kelantangan; ejaan)
+- [ ] **`tools/framecheck.py` pada fail FINAL itu sendiri** → ✅ LULUS (R94); TikTok: imbas seluruh video → 0 QR boleh dibaca (R96)
 - [ ] Durasi sama dengan preview terakhir yang klien luluskan (kecuali pembetulan yang diminta)
 - [ ] Fail boleh dimainkan dari awal hingga akhir (`ffprobe` tiada ralat; `+faststart`)
 - [ ] Nama fail `<job>-FINAL.mp4` (atau `-FINAL-9x16` / `-FINAL-16x9`)

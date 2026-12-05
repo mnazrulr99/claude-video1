@@ -7,6 +7,7 @@ sebarang tugas editing atau analisis sample — ia mengandungi aliran kerja waji
 Ringkasan:
 - Video mentah (+ bahan) → **analisis semua bahan dahulu (R84)** → cadang gaya yang bahan mampu sokong → storyboard imej → tunggu setuju → baru render (ffmpeg).
 - Sample siap edit baharu → analisis penuh → `editing-styles/sample-N/` → kemas kini katalog & "Pattern Bersama".
+- **Setiap job:** tanya "video ni nak post di mana?" (zon selamat TikTok/Reels x 60–960, y 270–1500; TikTok tiada QR — R95/R96), dan jalankan `tools/framecheck.py` (tiada frame tersesat) sebelum tanya "nak render?" & pada fail FINAL (R94).
 - Balas dalam Bahasa Melayu santai, mesra.
 
 Skill tersedia (taip dalam Claude Code):

@@ -35,7 +35,13 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
 
 ## ⛔ Urutan WAJIB terkini (R23–R28) — ikut sebelum langkah lain
 
-0. **Format:** tanya pengguna landscape (1920×1080) atau 9:16 jika job highlight acara/footage landscape (R30).
+0. **Platform (R95) — WAJIB tanya setiap job: "Video ni nak post di mana?"** (TikTok / Instagram Reels / kedua-dua / YouTube / FB).
+   9:16 TikTok + Reels → semua teks/sticker dalam **zon selamat x 60–960, y 270–1500**, 0 bertindih muka. **TikTok: tiada QR** (R96).
+   Format: tanya landscape (1920×1080) atau 9:16 jika job highlight acara/footage landscape (R30).
+0b. **Sebelum tanya "nak render?" dan selepas setiap render FINAL (R94):** `python3 -I tools/framecheck.py <video> --bounds render.log --overlay <x0,y0,x1,y1> --expect-dup <masa>`
+   mesti ✅ LULUS — tiada **frame tersesat** (1–2 frame dari syot lain di awal/hujung segmen, biasanya kerana raw ada potongan
+   dalaman dekat titik trim), kelip, hitam atau duplikat tak dijangka. Sahkan setiap potongan bukan-sempadan dengan contact sheet
+   dan lapor angka kepada pengguna.
 1. **Semak audio dahulu:** `python3 -I tools/audio_check.py <video>` → jika **BERHENTI**, berhenti & beritahu pengguna
    (nyatakan angka: LUFS, puncak, % senyap). AMARAN → maklumkan & tanya. (R23)
 2. **Transkrip dulu + peta ucapan (R57):** guna semula transkrip Fasa 2b (`tools/transcribe.py --verbatim`) → `python3 -I tools/speech_map.py tv.json <video> --keywords "..." --md speech-map.md`
