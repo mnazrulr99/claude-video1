@@ -127,7 +127,7 @@
 4. Contact sheet (setiap 0.5 s) — padankan peta peluang dengan apa yang **kelihatan** (R37), momen terbaik, ekspresi.
 5. `tools/zones.py` — kesan muka & produk (R1).
 6. **Bentang cadangan** (selari dengan analisis bahan Fasa 2b, R84) ikut **Lampiran A** (resepi jenis video) — Claude cadang + sebab, pengguna pilih (R2):
-   - **WAJIB tanya gaya caption (R72):** kedudukan (bawah R16/R62 vs atas R81f), bilangan perkataan, warna/highlight, saiz — beri pilihan + cadangan, **tunggu jawapan**.
+   - **WAJIB tanya gaya caption (R72):** kedudukan (bawah R16/R62 vs atas R81f), bilangan perkataan, warna/highlight, saiz — beri pilihan sebagai **imej mock-up atas frame sebenar** (R99) + cadangan, **tunggu jawapan**.
    - **Pilihan R79–R85** (termasuk effect E1–E17 Sample 25): untuk setiap pilihan yang relevan dengan video, nyatakan **cadangan Claude + sebab dahulu**, pengguna putuskan.
    - Senarai TRIM (A) · 2–3 calon **hook** lulus R56 (lalai punchline R45) · gaya ·
      BGM (UGC bercakap lalai **tiada BGM** R55; video senyap → BGM royalty-free + link R4) · perkataan/nama tak pasti.
