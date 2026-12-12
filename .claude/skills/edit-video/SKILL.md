@@ -52,8 +52,10 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
     **Hook lalai:** ayat punchline terus di 0 s (buang mukadimah) + colour bars & beep ±1 s jika ada punchline (R45, R46).
     **Suara asal** — tiada denoise & tiada percepat (R61; 1.1× hanya jika diminta). Filter warna ringan sahaja (R64). Grafik: skrip italic + bulat tebal, warna **kontras** dengan produk, sticker pill putih (R50–R52).
     Transition kreatif tidak wajib (R53). UGC bercakap: tiada BGM secara lalai (R55).
-7. **Aliran kelulusan (R29):** storyboard + papan layout (sebelum render) → pengguna OK → **render FULL terus** (R93; PREVIEW Langkah 4b hanya jika diminta) →
-   klien semak → feedback/ulang → klien OK → render **FINAL**. Jangan langkau pintu kelulusan.
+7. **Aliran kelulusan (R97 — menggantikan R93):** **storyboard** + papan layout → tunjuk pengguna, **TUNGGU OK** →
+   bila pengguna minta, **PREVIEW PENUH 480p** (480×854, seluruh video, tanpa watermark — untuk pengguna semak sendiri, Langkah 4a) →
+   pengguna semak & beri komen → betulkan → preview baharu jika perlu → pengguna kata OK → render **FINAL** 1080×1920.
+   Jangan render FINAL sebelum pengguna OK preview. Pakej klien bertanda "PREVIEW" (Langkah 4b) hanya jika diminta.
 
 ## 🛡️ Tiga pengawal ketepatan & kelajuan (WAJIB setiap job — dari job Mekyun Bank Rakyat, R94–R96)
 
@@ -205,7 +207,21 @@ Hantar kepada pengguna (SendUserFile, display render). **Tunggu komen; ulang seh
 subtitle huruf besar di awal ayat (R94).
 Hantar video siap + teks kredit BGM (jika perlu).
 
-## Langkah 4b — Preview untuk klien (HANYA jika pengguna minta — lalai R93: render FULL terus)
+## Langkah 4a — PREVIEW PENUH 480p untuk pengguna (R97 — lalai selepas storyboard diluluskan & pengguna minta)
+
+Tujuan: pengguna semak keseluruhan video (rentak, potongan, subtitle, frame sesat) dengan cepat sebelum FINAL.
+1. Jalankan pengawal dulu: `word_snap.py cuts` (0 TERPOTONG/BOCOR/ULANG) + `frame_guard.py cuts`.
+2. Render pipeline yang SAMA seperti FINAL (segmen, overlay, audio −14 LUFS), tetapi pas akhir output **480×854**:
+   tambah `scale=480:854:flags=bicubic` di hujung rantaian video dan guna `ffrun.enc_args("preview")` (veryfast/encoder
+   perkakasan) melalui `ffrun.run(..., label="PREVIEW 480p")` supaya peratus kelihatan. Segmen 1080 kekal dalam cache
+   (`ffrun.cached`) → FINAL nanti hanya ulang pas akhir + babak yang diubah.
+3. `frame_guard.py render <job>-PREVIEW480-v<n>.mp4 --sheet qc.jpg` → lihat qc.jpg sendiri, betulkan sebelum hantar.
+4. Hantar `output/<job>/<job>-PREVIEW480-v<n>.mp4` + ringkasan semakan (bilangan cut disemak/dibetulkan, LUFS, durasi).
+   Tiada watermark (ini untuk pengguna, bukan klien).
+5. Komen pengguna → senarai pembetulan bernombor → betulkan → `-PREVIEW480-v<n+1>` (render semula babak berubah sahaja).
+6. Pengguna kata OK → **FINAL** 1080×1920 (`enc_args("final")`), `frame_guard.py render` sekali lagi pada FINAL.
+
+## Langkah 4b — Preview untuk klien (HANYA jika pengguna minta)
 
 1. Selepas render (dan semakan dalaman), hasilkan pakej klien dalam `output/<job>/`:
    - `python3 -I tools/client_preview.py <render>.mp4 output/<job>/<job>-PREVIEW-v<n>.mp4` (540p, watermark SATU perkataan "PREVIEW" di tengah sahaja, ±4 MB/50 s)
