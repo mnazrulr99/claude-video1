@@ -113,7 +113,16 @@ def draw_line(im, x, y, t, f, sz, stroke):
             d.text((x, y), s, font=f, fill="white", stroke_width=stroke, stroke_fill="black"); x += d.textlength(s, font=f)
 
 
+def cap_first(text):
+    """R94: huruf pertama subtitle sentiasa huruf besar."""
+    for i, ch in enumerate(text):
+        if ch.isalpha():
+            return text[:i] + ch.upper() + text[i + 1:]
+    return text
+
+
 def subtitle(im, text, scale=1.0, yc=None):
+    text = cap_first(text)
     sz = round(SIZE * scale); f = font(sz); d = ImageDraw.Draw(im)
     lines = wrap_balanced(d, text, f, sz, MAX_W * scale); lh = int(sz * LINE_H)
     y0 = int(im.height * (Y_CENTER if yc is None else yc)) - lh * len(lines) // 2
