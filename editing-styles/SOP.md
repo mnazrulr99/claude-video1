@@ -131,9 +131,10 @@
    - **Pilihan R79–R85** (termasuk effect E1–E17 Sample 25): untuk setiap pilihan yang relevan dengan video, nyatakan **cadangan Claude + sebab dahulu**, pengguna putuskan.
    - Senarai TRIM (A) · 2–3 calon **hook** lulus R56 (lalai punchline R45) · gaya ·
      BGM (UGC bercakap lalai **tiada BGM** R55; video senyap → BGM royalty-free + link R4) · perkataan/nama tak pasti.
+   - **Pakej sound design (R98, pilihan):** tanya W (whoosh lembut tukar topik) / P (pop sync gambar muncul) / J (jeda BGM 0.5 s sebelum ayat penting) — cadangan Claude + sebab; lalai tiada (R66). Butiran: Lampiran D2b.
    - Peta peluang (B) diringkaskan; butiran penuh masuk pelan edit Fasa 4.
 
-⛔ **G3a:** 🧑 pengguna pilih **nombor trim** + gaya, hook, warna, BGM, ejaan nama.
+⛔ **G3a:** 🧑 pengguna pilih **nombor trim** + gaya, hook, warna, BGM, sound design W/P/J (R98), ejaan nama.
 
 7. **WAJIB: selepas trim dipilih → hantar SATU PDF transkrip dalam chat untuk disemak (R58):**
    `python3 -I tools/transcript_pdf.py tv.json output/<job>/transkrip-<job>.pdf --map speech-map.json --cut <nombor> --title "<job>" --keywords "..." [--fixes fixes.json]`
@@ -267,6 +268,7 @@
 | Jeda antara ayat | Dibuang (R11) — kecuali isian natural jika pengguna pilih (R81e — Claude cadang dulu) |
 | Kelajuan suara (UGC) | **Asal 1.0×** (R61); 1.1–1.15× hanya jika diminta (R47) |
 | SFX | Lalai **tidak dibakar** — beri jadual masa (R66); tempat: title utama + penutup (R65); acara: tiada (R36) |
+| Sound design (pilihan R98) | W whoosh lembut hanya tukar topik besar · P pop tepat frame gambar muncul (±1 frame) · J duck BGM −12 dB ±0.5 s sebelum ayat penting (1–2×, bukan senyap total) · SFX ±18–24 dB bawah suara |
 | Ending | Hitam 0.5–0.7 s + ding (R12); acara: fade hitam (R42) |
 
 ---
@@ -372,6 +374,17 @@ Prinsip: **R48** — SFX jarang & bermakna (±1 setiap 6–8 s), tiada whoosh pa
 SFX S1–S13 disintesis sendiri (asas). **★ S14–S16 = SFX pengguna, sumber: pustaka SFX CapCut** (fail asal disediakan pengguna 2026-11-29, dipotong dari satu fail 3-dalam-1, puncak dinormalkan ke −6 dBFS); **utamakan ★ bila sesuai**. **Jika tak pasti** (SFX mana sesuai, boleh guna untuk klien/platform mana, atau perlu SFX lain) → **tanya pengguna dulu** (arahan pengguna 2026-12-01).
 Aras campuran yang terbukti dalam job NIVEA (ucapan −14 LUFS): `volume` pop −8 dB, whoosh −8 dB, ding −4 dB pada fail ★ ini (sama dengan −12/−14/−10 dB pada fail asal pengguna) — puncak SFX ≤ puncak suara.
 Jika pengguna ada pustaka SFX berlesen, letak dalam `tools/sfx/` dan tambah dalam jadual ini.
+
+### D2b. Pakej sound design (R98 — pilihan, pengguna pilih di G3a)
+
+| Kod | Teknik | SFX | Peraturan |
+|---|---|---|---|
+| W | Whoosh lembut tukar topik | S1 / `Swishh_woosh` pengguna | Hanya tukar topik/babak besar (±1 / 15–20 s); puncak tepat pada cut |
+| P | Pop kecil gambar/ikon/poster muncul | S14 / `Pop` pengguna | Onset = frame pertama gambar kelihatan (±1 frame); bukan setiap caption |
+| J | Jeda sebelum ayat penting | — (duck BGM) | BGM −12 dB (bukan senyap) ±0.5 s sebelum ayat, 1–2× sevideo; tiada BGM → kekalkan jeda asal ±0.4–0.5 s |
+
+Aras: ±18–24 dB bawah suara (fail 0 dBFS: −16..−20 dB; fail ★: −10..−14 dB), laras ikut telinga pada preview.
+Dalam D3, tulis kod W/P/J dalam lajur pilihan (cth. `T1 + W(S1)`, `P(S14)`, `J`). Storyboard: `🔊W` `🔊P` `🔇J` + masa.
 
 ### D3. Format wajib dalam pelan edit (Fasa 4)
 

@@ -48,6 +48,7 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
    Selain itu: Caption **1–3 perkataan**; perkataan penting **dibesarkan masa close-up**. (R27) Caption ikut transkrip **verbatim** yang disemak —
    Whisper `ms` menterjemah slang/English ("worth it"→"berbaloi", "korang"→"anda"); betulkan sebelum storyboard. (R54)
 6. **Lalai: video BERSIH tanpa SFX & BGM** + jadual masa momen SFX (title utama + penutup) untuk pengguna tambah sendiri (R65, R66). Jika diminta SFX: jarang, tiada whoosh setiap cut (R48).
+   **Pakej sound design (R98, PILIHAN — bukan lalai):** masa G3a, tawarkan 3 teknik berasingan (W whoosh tukar topik · P pop bila gambar/ikon muncul · J jeda BGM 0.5 s sebelum ayat penting) + cadangan Claude & sebab. Hanya yang pengguna pilih dimasukkan — butiran di seksyen **🔊 Pakej sound design** bawah.
 6b. **Hook mesti lulus ujian R56:** sangat menarik (berhenti scroll < 3 s) **dan** berkait terus dengan isi video; cadang 2–3 calon + sebab. Hook "borrowed viral + jambatan visual" (R91: objek kesinambungan / soalan→jawapan / match cut) → **tanya pengguna dulu** nak guna atau tidak; jangan lalai. Jambatan tanpa kaitan visual = X14 (ditolak).
     **Hook lalai:** ayat punchline terus di 0 s (buang mukadimah) + colour bars & beep ±1 s jika ada punchline (R45, R46).
     **Suara asal** — tiada denoise & tiada percepat (R61; 1.1× hanya jika diminta). Filter warna ringan sahaja (R64). Grafik: skrip italic + bulat tebal, warna **kontras** dengan produk, sticker pill putih (R50–R52).
@@ -173,11 +174,34 @@ di-overlay pada babak mana & kenapa) dalam peringkat cadangan/storyboard. Gambar
    - Bahan yang masih diperlukan (logo, gambar produk, CTA, dsb.).
 5. **Tunggu pengguna pilih.** Untuk semua pilihan kreatif: Claude cadang, pengguna putuskan.
 
+## 🔊 Pakej sound design (R98 — PILIHAN, tawar setiap job, jangan hidupkan sendiri)
+
+Sumber: tips editor (adlinordi, Threads) yang pengguna kongsi 2026-12-12. **Lalai kekal video bersih (R66).** Tanya masa
+G3a: *"Nak masukkan sound design? W / P / J — pilih mana-mana, atau tiada."* Beri cadangan Claude bagi video itu + sebab
+(cth. iklan bank/korporat → halus; vlog santai → boleh lebih). Setiap teknik boleh dipilih **berasingan**.
+
+| Kod | Teknik | Bila | Cara | Jangan |
+|---|---|---|---|---|
+| **W** | Whoosh **lembut** masa tukar topik | Hanya pertukaran **topik/babak besar** (cth. masuk café, masuk segmen produk, masuk penutup) — ±1 setiap 15–20 s | `whoosh-soft.wav` (S1) atau `Swishh_woosh` pengguna; mula ±0.15 s sebelum cut supaya puncak jatuh **tepat pada cut** | Whoosh setiap cut (R48), whoosh kuat gaya filem aksi (S2/S15) |
+| **P** | Pop **kecil** bila gambar/ikon/poster muncul | Gambar bukti, contoh, ikon, poster, logo masuk skrin (bukan setiap caption) | `pop-ringan.wav` (S14) atau `Pop` pengguna; **onset pop = frame pertama gambar kelihatan (±1 frame)** — lewat 2–3 frame dah terasa janggal | Pop pada setiap perkataan/caption |
+| **J** | Jeda ±0.5 s sebelum ayat penting | 1–2 kali sahaja: punchline, tagline, nama produk/CTA | **Ada BGM:** duck BGM −12 dB (bukan 0) — turun 80 ms, tahan ±0.5 s sebelum ayat, naik semula 300 ms selepas ayat bermula. **Tiada BGM:** kekalkan jeda asal ±0.4–0.5 s sebelum ayat (jangan jump-cut jeda itu) | Senyap total (suara/ambience dimatikan) — penonton sangka video tersangkut |
+
+**Aras (halus):** SFX ±18–24 dB lebih perlahan dari suara. Titik mula untuk fail pengguna (puncak 0 dBFS): `volume=-16dB`
+hingga `-20dB`; fail ★ S14/S15 (puncak −6 dBFS): `-10dB` hingga `-14dB`. Ini lebih perlahan dari aras NIVEA (−8 dB) kerana
+tujuannya "tak sedar ada bunyi". **Laraskan ikut telinga pada preview 480p**; puncak SFX mesti < puncak suara.
+
+**Dalam storyboard (Langkah 3) & pelan D3:** tanda setiap momen dengan ikon + masa: `🔊W 12.4s`, `🔊P 31.0s (poster)`,
+`🔇J 58.2s → "i-Rizq Plus"`. Ringkasan akhir: jumlah W/P/J. Tiada teknik dipilih → tiada tanda (jadual masa SFX R66 biasa).
+
+**Render (ffmpeg):** SFX → `adelay=<ms>|<ms>,volume=-18dB` → `amix=normalize=0` dengan suara. Duck BGM J:
+`volume='if(between(t,T0,T1),0.25,1)':eval=frame` (0.25 ≈ −12 dB; T0 = ayat − 0.5 s, T1 = ayat + 0.3 s) dengan
+`afade` pendek di tepi, atau 3 segmen BGM + `acrossfade` 80/300 ms. Semak: `word_snap.py` tak memotong jeda J.
+
 ## Langkah 3 — STORYBOARD imej (jangan render lagi)
 
 Hasilkan imej storyboard (PNG/JPG, satu atau beberapa halaman) — setiap babak satu panel:
 - Frame sebenar dari video (dengan mock-up caption/title/sticker dilukis atas frame jika boleh).
-- Label: **masa mula–tamat**, teks caption, title/grafik, zoom/punch-in, effect, transition, SFX, BGM.
+- Label: **masa mula–tamat**, teks caption, title/grafik, zoom/punch-in, effect, transition, SFX, BGM, tanda sound design 🔊W/🔊P/🔇J (jika dipilih, R98).
 Hantar kepada pengguna (SendUserFile, display render). **Tunggu komen; ulang sehingga pengguna kata setuju.**
 
 ## Langkah 4 — Render (selepas setuju sahaja)
