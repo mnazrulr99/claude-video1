@@ -45,9 +45,10 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
 3. **Pelan edit dalam jadual** `Saat | Layout | Visual | Kenapa`, visual bertukar setiap **2–4 s**. (R25)
 4. **Papan layout:** SATU imej mengandungi semua layout/babak (grid) — tunggu kelulusan sebelum render. (R26)
 5. **Jika pengguna sebut "subtitle gaya waterpark Mekyun"** → terus guna `tools/subtitle_waterpark.py` (R92, `editing-styles/sample-39/`): ayat penuh, TikTok Sans Bold ±38 px, ±75% dari atas — langkau soalan gaya caption (R72) dan peraturan 1–3 perkataan di bawah.
+   **Gaya caption tidak ditetapkan (R99):** jika pengguna tak spesifik, tunjuk 2–3 pilihan sebagai **imej mock-up** (caption dilukis atas frame sebenar video, panel A/B/C) + cadangan & sebab; tunggu pilihan.
    Selain itu: Caption **1–3 perkataan**; perkataan penting **dibesarkan masa close-up**. (R27) Caption ikut transkrip **verbatim** yang disemak —
    Whisper `ms` menterjemah slang/English ("worth it"→"berbaloi", "korang"→"anda"); betulkan sebelum storyboard. (R54)
-6. **Lalai: video BERSIH tanpa SFX & BGM** + jadual masa momen SFX (title utama + penutup) untuk pengguna tambah sendiri (R65, R66). Jika diminta SFX: jarang, tiada whoosh setiap cut (R48).
+6. **Lalai: video BERSIH tanpa SFX & BGM** + jadual masa momen SFX (title utama + penutup) untuk pengguna tambah sendiri (R65, R66). Jika diminta SFX: jarang, tiada whoosh setiap cut (R48). Isian ("Aa", "haa") tetap dibuang (X15) — perkataan selepasnya tak boleh terpotong (`word_snap.py drop`, dengar semula).
    **Pakej sound design (R98, PILIHAN — bukan lalai):** masa G3a, tawarkan 3 teknik berasingan (W whoosh tukar topik · P pop bila gambar/ikon muncul · J jeda BGM 0.5 s sebelum ayat penting) + cadangan Claude & sebab. Hanya yang pengguna pilih dimasukkan — butiran di seksyen **🔊 Pakej sound design** bawah.
 6b. **Hook mesti lulus ujian R56:** sangat menarik (berhenti scroll < 3 s) **dan** berkait terus dengan isi video; cadang 2–3 calon + sebab. Hook "borrowed viral + jambatan visual" (R91: objek kesinambungan / soalan→jawapan / match cut) → **tanya pengguna dulu** nak guna atau tidak; jangan lalai. Jambatan tanpa kaitan visual = X14 (ditolak).
     **Hook lalai:** ayat punchline terus di 0 s (buang mukadimah) + colour bars & beep ±1 s jika ada punchline (R45, R46).
