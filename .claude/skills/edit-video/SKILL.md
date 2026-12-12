@@ -52,8 +52,56 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
     **Hook lalai:** ayat punchline terus di 0 s (buang mukadimah) + colour bars & beep ±1 s jika ada punchline (R45, R46).
     **Suara asal** — tiada denoise & tiada percepat (R61; 1.1× hanya jika diminta). Filter warna ringan sahaja (R64). Grafik: skrip italic + bulat tebal, warna **kontras** dengan produk, sticker pill putih (R50–R52).
     Transition kreatif tidak wajib (R53). UGC bercakap: tiada BGM secara lalai (R55).
-7. **Aliran kelulusan (R29):** storyboard + papan layout (sebelum render) → pengguna OK → **render FULL terus** (R93; PREVIEW Langkah 4b hanya jika diminta) →
-   klien semak → feedback/ulang → klien OK → render **FINAL**. Jangan langkau pintu kelulusan.
+7. **Aliran kelulusan (R97 — menggantikan R93):** **storyboard** + papan layout → tunjuk pengguna, **TUNGGU OK** →
+   bila pengguna minta, **PREVIEW PENUH 480p** (480×854, seluruh video, tanpa watermark — untuk pengguna semak sendiri, Langkah 4a) →
+   pengguna semak & beri komen → betulkan → preview baharu jika perlu → pengguna kata OK → render **FINAL** 1080×1920.
+   Jangan render FINAL sebelum pengguna OK preview. Pakej klien bertanda "PREVIEW" (Langkah 4b) hanya jika diminta.
+
+## 🛡️ Tiga pengawal ketepatan & kelajuan (WAJIB setiap job — dari job Mekyun Bank Rakyat, R94–R96)
+
+Pengguna pernah terpaksa minta "double/triple check" untuk frame sesat, perkataan terpotong dan render lambat.
+Tiga tool ini menggantikan semakan mata manual — **jalankan, baca laporan, betulkan, baru tunjuk kepada pengguna**.
+
+**1. Potong perkataan tepat — `tools/word_snap.py` (selepas pelan EDL, SEBELUM storyboard/render)**
+- Masa perkataan Whisper tersasar ±50–200 ms (punca "ringgit" jadi "ringgi", "haa" terbawa masuk "tau"). Tool ini
+  ukur **tenaga audio sebenar** dan letak titik potong dalam jeda sebenar (±60 ms sebelum bunyi pertama, ±80 ms selepas
+  bunyi terakhir, pada sempadan frame 1/30 s).
+- `python3 -I tools/word_snap.py cuts transcript.json cuts.json --out cuts_snapped.json` → guna a/b baharu dalam `plan.py`.
+  `cuts.json` = `[{"id","src","a","b"}]` (+ `asrc`/`aa` jika audio dari fail/take lain).
+- Mula shot TEPAT pada ayat: `word_snap.py find <src> transcript.json "baru tahu kelantan"`.
+- Buang satu perkataan di tengah (filler "haa", berganda "aku aku"): `word_snap.py drop <src> transcript.json <saat>`.
+- Amaran yang WAJIB selesai sebelum render: `TERPOTONG-HUJUNG`, `TERPOTONG-AWAL`, `BOCOR`, `ULANG`.
+  `RAPAT` (jeda < 60 ms) = dengar semula; jika potongan kedengaran, pilih take lain atau sorok dengan B-roll.
+- Masih perlu: **semak transkrip verbatim** (R54) — tool ini betulkan MASA, bukan EJAAN.
+
+**2. Frame sesat — `tools/frame_guard.py` (dua kali: sebelum render pada sumber, selepas render pada hasil)**
+- Sebelum render: `python3 -I tools/frame_guard.py cuts cuts_snapped.json --sheet guard.jpg` → setiap cut disemak
+  frame demi frame dalam 0.5 s pertama/terakhir: **HAYUN** (kamera dihayun), **TERTUTUP** (tangan/objek depan lensa,
+  cerah jatuh), **KABUR**. Ia cadang `new_a/new_b` yang mengelak frame itu. Jika cadangan memendekkan > 40% →
+  pilih take/sudut lain (jangan potong buta — ia mungkin potong ayat; jalankan semula `word_snap.py` selepas anjak).
+- Selepas render: `python3 -I tools/frame_guard.py render <final>.mp4 --sheet qc.jpg` → kesan shot **1–3 frame**
+  (kilat dari klip sebelah, punca biasa: bundar frame/concat) + hayun/kabur di tepi setiap pertukaran shot.
+- **Lihat sendiri `guard.jpg`/`qc.jpg`** (Read imej) sebelum kata "dah semak" — ambang ialah titik mula; nyatakan
+  kepada pengguna berapa cut disemak & berapa dibetulkan (angka, bukan "dah check").
+
+**3. Render laju + peratus — `tools/ffrun.py`**
+- **Peratus wajib:** bungkus setiap render panjang dengan `ffrun.run([...], dur=<saat output>, label="IG")`
+  (atau CLI `ffrun.py run --dur 87.7 --label IG -- <hujah ffmpeg>`) → `[IG] 42% · 0:37/1:27 · baki ~0:51`.
+  Lapor peratus kepada pengguna (checklist) untuk render > 1 minit.
+- **Render semula hanya babak yang berubah:** setiap segmen melalui `ffrun.cached(out, key=dict(src,a,b,vf,zoom...), make=...)`
+  → ubah 1 babak = encode 1 babak, kemudian `concat -c copy` + overlay/audio akhir. Jangan padam `r/v/` antara versi.
+- **Proksi untuk analisis/semakan:** `ffrun.py proxy raw/*.mov --out px/` (540p, setiap frame keyframe → seek & semakan
+  frame sangat laju). Contact sheet, zones, frame_guard pada proksi; render FINAL dari fail asal.
+- **Preset:** segmen perantaraan `enc_args("segment")` (veryfast crf 14); FINAL `enc_args("final")` (libx264 slow crf 18).
+  Ujian cloud 12 s 1080×1920: slow 12.9 s · medium 6.9 s · veryfast 3.2 s · 540p veryfast 1.4 s.
+  Encoder perkakasan (`ffrun.py enc` — Mac `h264_videotoolbox`, NVIDIA `h264_nvenc`) hanya untuk preview/semakan
+  kecuali pengguna minta laju untuk FINAL. Cloud: tiada GPU → libx264.
+- Klip yang sama untuk IG & TikTok: render segmen **sekali**, kongsi `r/v/`; hanya segmen yang berbeza dirender asing.
+
+**Peraturan tetap yang mesti ada dalam setiap render (semak sebelum hantar):**
+- Setiap ayat subtitle **mula dengan huruf besar** (R94).
+- **Tiada teks overlay di tengah skrin** kecuali pengguna/klien minta atau pilih gaya yang memerlukannya (cth. R90).
+- TikTok/IG: 1080×1920, 30 fps, −14 LUFS (loudnorm 2 laluan, R14), teks dalam zon selamat, durasi ikut brief (iklan klien: < 90 s jika diminta).
 
 ## Langkah 0.5 — Semak persekitaran (cloud atau komputer pengguna)
 
@@ -154,10 +202,26 @@ Hantar kepada pengguna (SendUserFile, display render). **Tunggu komen; ulang seh
 5. ffmpeg akhir: pastikan H.264 `-crf 18 -pix_fmt yuv420p`, AAC 192k, `+faststart`; BGM ≈ −20 dB di bawah suara, fade-out hujung.
 
 **Spesifikasi:** 1080×1920, 9:16; SFX pada setiap grafik baru; ending cut/fade ke hitam ±0.5–1 s.
-**Semak sebelum hantar:** beberapa frame (caption tak terpotong, dalam zon selamat TikTok), loudness, sync caption.
+**Semak sebelum hantar:** beberapa frame (caption tak terpotong, dalam zon selamat TikTok), loudness, sync caption,
+**`frame_guard.py render` = 0 isu** (atau setiap isu dijelaskan), **`word_snap.py cuts` tiada TERPOTONG/BOCOR/ULANG**,
+subtitle huruf besar di awal ayat (R94).
 Hantar video siap + teks kredit BGM (jika perlu).
 
-## Langkah 4b — Preview untuk klien (HANYA jika pengguna minta — lalai R93: render FULL terus)
+## Langkah 4a — PREVIEW PENUH 480p untuk pengguna (R97 — lalai selepas storyboard diluluskan & pengguna minta)
+
+Tujuan: pengguna semak keseluruhan video (rentak, potongan, subtitle, frame sesat) dengan cepat sebelum FINAL.
+1. Jalankan pengawal dulu: `word_snap.py cuts` (0 TERPOTONG/BOCOR/ULANG) + `frame_guard.py cuts`.
+2. Render pipeline yang SAMA seperti FINAL (segmen, overlay, audio −14 LUFS), tetapi pas akhir output **480×854**:
+   tambah `scale=480:854:flags=bicubic` di hujung rantaian video dan guna `ffrun.enc_args("preview")` (veryfast/encoder
+   perkakasan) melalui `ffrun.run(..., label="PREVIEW 480p")` supaya peratus kelihatan. Segmen 1080 kekal dalam cache
+   (`ffrun.cached`) → FINAL nanti hanya ulang pas akhir + babak yang diubah.
+3. `frame_guard.py render <job>-PREVIEW480-v<n>.mp4 --sheet qc.jpg` → lihat qc.jpg sendiri, betulkan sebelum hantar.
+4. Hantar `output/<job>/<job>-PREVIEW480-v<n>.mp4` + ringkasan semakan (bilangan cut disemak/dibetulkan, LUFS, durasi).
+   Tiada watermark (ini untuk pengguna, bukan klien).
+5. Komen pengguna → senarai pembetulan bernombor → betulkan → `-PREVIEW480-v<n+1>` (render semula babak berubah sahaja).
+6. Pengguna kata OK → **FINAL** 1080×1920 (`enc_args("final")`), `frame_guard.py render` sekali lagi pada FINAL.
+
+## Langkah 4b — Preview untuk klien (HANYA jika pengguna minta)
 
 1. Selepas render (dan semakan dalaman), hasilkan pakej klien dalam `output/<job>/`:
    - `python3 -I tools/client_preview.py <render>.mp4 output/<job>/<job>-PREVIEW-v<n>.mp4` (540p, watermark SATU perkataan "PREVIEW" di tengah sahaja, ±4 MB/50 s)
