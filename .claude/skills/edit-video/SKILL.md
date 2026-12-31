@@ -33,6 +33,27 @@ Pengguna kadang-kadang edit di PC dengan aliran CapCut (`Capcut Editing/sop/edit
 3. Baca `editing-styles/LEARNINGS.md` — ikut **semua Peraturan Diterima**, dan **jangan guna** apa-apa dalam **Ditolak**.
 4. Ikut **"Catatan citarasa pengguna"** — ia (dan LEARNINGS.md) mengatasi lalai dalam skill ini.
 
+## 👥 Team editing (AI agent) — guna untuk setiap job baharu
+
+Claude dalam chat utama ialah **pengarah merangkap editor**: berbincang dengan pengguna, buat pelan/storyboard, render,
+dan jaga setiap pintu ⛔. Tiga pakar dalam `.claude/agents/` dipanggil dengan tool Agent, **satu demi satu**:
+
+| Bila | Agent | Selepas itu |
+|---|---|---|
+| Selepas G1 (Fasa 2–2b) | `penganalisis-bahan` | Audio BERHENTI → beritahu pengguna dulu (G2) |
+| Sebelum G2b | `pakar-idea` | Bentang 3 arah (Selamat / Segar / Berani) + cadangan → pengguna pilih |
+| Sebelum G4 | `qc-video` mod **PELAN** | Betulkan, baru tunjuk storyboard |
+| Selepas setiap render, sebelum hantar | `qc-video` mod **RENDER** | Betulkan, QC semula, baru hantar |
+
+- Agent bermula **tanpa konteks chat**. Setiap kali, beri: laluan penuh fail, `$W`, brief, ejaan nama, dan **semua keputusan
+  pengguna setakat ini**. Simpan keputusan itu dalam `$W/keputusan.md` selepas setiap pintu ⛔ dan beri laluannya.
+- Agent tak boleh ganti kelulusan pengguna. QC LULUS **bukan** "OK" pengguna.
+- QC GAGAL → pengarah betulkan → QC semula. Masih GAGAL selepas 2 pusingan → berhenti dan tunjuk isu kepada pengguna.
+- Isu QC yang pengarah tak setuju: jangan senyapkan. Beritahu pengguna isu itu + sebab.
+- Semasa hantar, sertakan angka QC dan senarai BELUM DISEMAK.
+- Sambung dari handoff: langkau `penganalisis-bahan` dan `pakar-idea`; QC tetap wajib. Pembetulan kecil: QC RENDER sahaja.
+- Tool Agent tiada atau agent gagal → buat sendiri ikut arahan dalam fail agent itu, dan beritahu pengguna QC kali ini bukan bebas.
+
 ## ⛔ Urutan WAJIB terkini (R23–R28) — ikut sebelum langkah lain
 
 0. **Format:** tanya pengguna landscape (1920×1080) atau 9:16 jika job highlight acara/footage landscape (R30).

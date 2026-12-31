@@ -14,4 +14,6 @@ Skill tersedia (taip dalam Claude Code):
 - `/sample-baru <link video siap edit>` — belajar & simpan gaya baharu (`.claude/skills/sample-baru/SKILL.md`).
 - `/compare-learnedit <link video yang pengguna edit sendiri>` — banding dengan cara Claude, belajar yang okay, tolak yang tak okay (`.claude/skills/compare-learnedit/SKILL.md`).
 
+**Team editing:** `/edit-video` guna 3 AI agent dalam `.claude/agents/` (`penganalisis-bahan`, `pakar-idea`, `qc-video`); Claude dalam chat utama = pengarah + editor. Cara guna: seksyen "Team editing" dalam skill `/edit-video`.
+
 **Pembelajaran berterusan:** `editing-styles/LEARNINGS.md` — WAJIB dibaca sebelum setiap edit; ikut Peraturan Diterima, elak Ditolak.
