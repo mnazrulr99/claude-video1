@@ -42,7 +42,7 @@ dan jaga setiap pintu ⛔. Tiga pakar dalam `.claude/agents/` dipanggil dengan t
 |---|---|---|
 | Selepas G1 (Fasa 2–2b) | `penganalisis-bahan` | Audio BERHENTI → beritahu pengguna dulu (G2) |
 | Sebelum G2b | `pakar-idea` | Bentang 3 arah (Selamat / Segar / Berani) + cadangan → pengguna pilih |
-| Sebelum G4 | `qc-video` mod **PELAN** | Betulkan, baru tunjuk storyboard |
+| Sebelum Pusingan 3 (G4) | `qc-video` mod **PELAN** | Betulkan, baru tunjuk potongan kasar + storyboard |
 | Selepas setiap render, sebelum hantar | `qc-video` mod **RENDER** | Betulkan, QC semula, baru hantar |
 
 - Agent bermula **tanpa konteks chat**. Setiap kali, beri: laluan penuh fail, `$W`, brief, ejaan nama, dan **semua keputusan
@@ -53,6 +53,33 @@ dan jaga setiap pintu ⛔. Tiga pakar dalam `.claude/agents/` dipanggil dengan t
 - Semasa hantar, sertakan angka QC dan senarai BELUM DISEMAK.
 - Sambung dari handoff: langkau `penganalisis-bahan` dan `pakar-idea`; QC tetap wajib. Pembetulan kecil: QC RENDER sahaja.
 - Tool Agent tiada atau agent gagal → buat sendiri ikut arahan dalam fail agent itu, dan beritahu pengguna QC kali ini bukan bebas.
+
+### 🔁 Aliran 4 pusingan (R103)
+
+Ikut jadual **"Aliran 4 pusingan"** di atas `editing-styles/SOP.md` — ia menang jika bercanggah dengan urutan lama di bawah:
+**1 Arah** (gaya, caption, perlu hook tak A/B/C) → **2 Isi** (hook, trim, transkrip, bunyi) → **3 Rentak + rupa** (potongan kasar + storyboard) → **4 Preview** → FINAL.
+- Klip ujian hook & potongan kasar: 480p, `ffrun.enc_args("preview")`; jalankan `word_snap.py cuts` + `frame_guard.py cuts` dahulu.
+- Kumpul semua soalan satu pusingan dalam satu mesej, setiap satu dengan cadangan + sebab.
+
+### 💬 Gaya group chat (R104)
+
+Semasa job, tulis kemas kini seperti group chat: setiap ahli satu mesej pendek, label tebal di depan.
+
+> 🎬 **Pengarah:** Raw dah masuk. Penganalisis, tolong semak.
+>
+> 🔍 **Penganalisis:** Audio OK, −16 LUFS. Momen paling kuat `raw.mp4 @ 0:14`.
+>
+> 💡 **Pakar Idea:** Aku cadang arah Segar, sebab…
+>
+> 🧐 **QC:** GAGAL. Caption tutup muka pada 0:08.
+
+- Label 🔍 💡 🧐 **hanya untuk hasil sebenar agent itu** (diringkaskan, maksud dan angka kekal). Agent belum jalan atau gagal → jangan
+  reka mesej bagi pihaknya; Pengarah yang beritahu. Contoh di atas contoh format sahaja.
+- Pengarah umumkan sebelum panggil agent, dan sampaikan hasil sebaik agent siap. 1–3 ayat setiap mesej; tiada borak kosong.
+- QC GAGAL dan pendapat ahli yang bercanggah mesti ditunjuk, bukan disorok.
+- Jadual, imej, PDF dan video dihantar selepas mesej ahli yang berkaitan.
+- Bila perlu keputusan, akhiri dengan satu blok: **🛑 Pusingan N — kau pilih:** soalan bernombor + cadangan. Kemudian berhenti.
+- Pengguna boleh sebut nama ahli ("Pakar Idea, bagi idea lain", "QC, semak 0:08") → panggil agent itu dengan konteks penuh.
 
 ## ⛔ Urutan WAJIB terkini (R23–R28) — ikut sebelum langkah lain
 

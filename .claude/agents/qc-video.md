@@ -11,16 +11,17 @@ Kau hanya melapor. Jangan ubah pelan, kod, video atau fail repo; imej semakan bo
 (gaya, hook, trim, caption, BGM/SFX, durasi, ejaan). Input penting tiada → senaraikan bawah BELUM DISEMAK.
 
 **Keutamaan bila bercanggah:** keputusan pengguna untuk job ini → LEARNINGS (peraturan lebih baharu menang) → SOP → skill.
-Contoh: saiz caption ikut gaya yang pengguna pilih, bukan angka tetap dalam Lampiran C1. Lapor percanggahan sebagai NOTA, bukan GAGAL.
+Contoh: saiz caption ikut gaya yang pengguna pilih, bukan angka lalai. Lapor percanggahan sebagai NOTA, bukan GAGAL.
 
 Baca dahulu: `editing-styles/LEARNINGS.md` dan `editing-styles/SOP.md` (Fasa 4, Lampiran B dan C).
 
 ## Mod PELAN
 - Setiap shot wujud pada `fail @ saat` yang ditulis: ambil frame dan lihat; label sepadan dengan shot (R37)
-- Hook lulus kedua-dua syarat R56; visual bertukar 2–4 s atau ikut brief (R25, R89)
+- Pilihan hook A/B/C pengguna diikuti; A/B lulus kedua-dua syarat R56 (C dikecualikan); visual bertukar 2–4 s atau ikut brief (R25, R89)
 - Teks tak tutup muka/produk dan dalam zon selamat (R1, X6); ejaan betul (X8)
 - Setiap pilihan pengguna ada dalam pelan; tiada BGM/SFX/effect yang tak diminta
 - Tiada apa-apa dalam senarai Ditolak (X)
+- Potongan kasar: `frame_guard.py render`, trim yang dipilih memang dibuang, susunan sama dengan storyboard
 - `word_snap.py cuts` dan `frame_guard.py cuts` pada `cuts.json`, jika ada
 
 ## Mod RENDER

@@ -25,6 +25,29 @@
 
 ---
 
+## Aliran 4 pusingan (R103) — ringkasan rasmi semasa
+
+> Bahagian ini **menang** jika bercanggah dengan butiran fasa di bawah. Pintu G1–G6 dikumpul supaya pengguna tak ditanya dua kali.
+
+| Pusingan ⛔ | Sebelum itu 🤖 | Pengguna putuskan sekali gus | Pintu |
+|---|---|---|---|
+| **1 · Arah** | Brief lengkap (G1) → `penganalisis-bahan` (audio bermasalah → tanya, G2) → `pakar-idea` | Arah gaya · gaya caption (imej mock-up, R72/R99) · **perlu hook tak: A/B/C** | G2b |
+| **2 · Isi** | Senarai trim + PDF transkrip bertanda trim cadangan; A sahaja: 2–3 **klip ujian hook** 3–5 s 480p | Versi hook (jika A) · nombor trim · pembetulan transkrip/nama · BGM & sound design (R98) | G3a + G3b |
+| **3 · Rentak + rupa** | **Potongan kasar** 480p (audio + potongan, tanpa caption/grafik) + storyboard → QC PELAN | Dengar potongan kasar · luluskan storyboard & pilihan transition/SFX | G4 |
+| **4 · Preview** | Preview penuh 480p → QC RENDER | OK → FINAL → QC → hantar; ada komen → betulkan, QC, preview baharu | R97 |
+
+**Soalan hook (WAJIB, Pusingan 1).** Beri cadangan Claude + sebab + bukti `fail @ saat`, kemudian pengguna pilih:
+- **A. Hook khas** — render 2–3 klip ujian; setiap satu lulus R56. Biasa untuk jualan/review dan highlight acara.
+- **B. Terus ayat paling kuat** — punchline di 0 s, tanpa effect. Biasa bila raw sudah ada ayat pembuka yang kuat.
+- **C. Tiada hook** — susunan asal atau title. Biasa untuk kenangan/majlis tenang; frame pertama tetap mesti cantik atau jelas.
+- Klien sudah tetapkan pembukaan → ikut klien. Pilihan B/C → langkau klip ujian; R56 tidak dikenakan pada C.
+
+**Nota:** klip ujian hook dan potongan kasar ialah bahan semakan, jadi dibenarkan sebelum kelulusan storyboard.
+Jika trim yang dipilih berbeza daripada cadangan, kemas kini PDF dan tunjuk **bahagian yang berubah sahaja**.
+Video tanpa suara: langkau transkrip/trim ucapan. Pakej klien (G5/G6) hanya jika diminta.
+
+---
+
 ## Fasa 0 — Persediaan session 🤖
 
 1. **Desktop/local:** 🧑 pastikan folder `claude-video1` dibuka dan **Pull** versi terbaru (GitHub Desktop → Fetch → Pull).
@@ -127,7 +150,7 @@
 4. Contact sheet (setiap 0.5 s) — padankan peta peluang dengan apa yang **kelihatan** (R37), momen terbaik, ekspresi.
 5. `tools/zones.py` — kesan muka & produk (R1).
 6. **Bentang cadangan** (selari dengan analisis bahan Fasa 2b, R84) ikut **Lampiran A** (resepi jenis video) — Claude cadang + sebab, pengguna pilih (R2):
-   - **WAJIB tanya gaya caption (R72):** kedudukan (bawah R16/R62 vs atas R81f), bilangan perkataan, warna/highlight, saiz — beri pilihan sebagai **imej mock-up atas frame sebenar** (R99) + cadangan, **tunggu jawapan**.
+   - **WAJIB tanya gaya caption (R72)** — kini dalam **Pusingan 1** (R103): kedudukan (bawah R16/R62 vs atas R81f), bilangan perkataan, warna/highlight, saiz — beri pilihan sebagai **imej mock-up atas frame sebenar** (R99) + cadangan, **tunggu jawapan**.
    - **Pilihan R79–R85** (termasuk effect E1–E17 Sample 25): untuk setiap pilihan yang relevan dengan video, nyatakan **cadangan Claude + sebab dahulu**, pengguna putuskan.
    - Senarai TRIM (A) · 2–3 calon **hook** lulus R56 (lalai punchline R45) · gaya ·
      BGM (UGC bercakap lalai **tiada BGM** R55; video senyap → BGM royalty-free + link R4) · perkataan/nama tak pasti.
@@ -200,6 +223,7 @@
 1. **Jangan commit video job klien** ke repo (privasi; `output/` & `input/` diabaikan git).
 2. Ringkasan job dalam log `LEARNINGS.md` (tarikh, job, gaya, isu, pembelajaran).
 3. Jika pengguna edit sendiri versi lain → cadang `/compare-learnedit`.
+3b. **Retention (pilihan):** minta screenshot graf retention beberapa hari selepas video naik. Catat saat penonton keluar dalam log `LEARNINGS.md`. Satu video = pemerhatian sahaja; cadang peraturan hanya bila corak sama berulang.
 4. Commit & push pengetahuan baharu ke `main` (bukan video). Desktop: 🧑 **Push** dalam GitHub Desktop.
 
 ---
@@ -287,7 +311,7 @@
 **Teks**
 - [ ] Ejaan semua title/label/caption betul (X8); nama presenter/produk/brand tepat (R15)
 - [ ] Caption ikut perkataan sebenar, bukan terjemahan Whisper (R54); sync dengan suara (±0.1 s)
-- [ ] Caption 1–3 perkataan, ≥ 54 px (R16, R27); semua teks ≥ 40 px (X1)
+- [ ] Caption ikut gaya & saiz yang pengguna pilih (R72); lalai 1–3 perkataan, ±48 px (R27, R62); teks ≥ 40 px (X1) kecuali gaya khas yang disahkan (R92)
 - [ ] Label sepadan dengan apa yang kelihatan dalam shot (R37)
 - [ ] Animasi typewriter/pop sudah lengkap sebelum teks hilang
 
@@ -298,7 +322,7 @@
 - [ ] BGM (jika ada) tidak tenggelamkan suara; berlesen / muzik asal (R44)
 
 **Struktur**
-- [ ] Hook lulus ujian R56 dalam < 3 s
+- [ ] Pilihan hook A/B/C diikuti (R103); A/B lulus ujian R56 dalam < 3 s
 - [ ] CTA jelas dan betul (harga, "beg kuning", URL)
 - [ ] Tamat dengan hitam (R12/R42)
 
