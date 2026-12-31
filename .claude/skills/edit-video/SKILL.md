@@ -54,6 +54,27 @@ dan jaga setiap pintu ⛔. Tiga pakar dalam `.claude/agents/` dipanggil dengan t
 - Sambung dari handoff: langkau `penganalisis-bahan` dan `pakar-idea`; QC tetap wajib. Pembetulan kecil: QC RENDER sahaja.
 - Tool Agent tiada atau agent gagal → buat sendiri ikut arahan dalam fail agent itu, dan beritahu pengguna QC kali ini bukan bebas.
 
+### 🪙 Model & effort automatik
+
+Lalai ditetapkan dalam fail agent. Pengarah **wajib** ikut jadual ini dan beri `model`/`effort` semasa memanggil jika berbeza daripada lalai:
+
+| Tugas | Model | Effort |
+|---|---|---|
+| `penganalisis-bahan` (lalai) | sonnet | medium |
+| `pakar-idea`: 3 arah (lalai) | opus | high |
+| `pakar-idea`: ubah suai kecil satu idea | sonnet | medium |
+| `qc-video` PELAN | sonnet | medium |
+| `qc-video` RENDER preview (lalai) | sonnet | high |
+| `qc-video` FINAL sama dengan preview yang diluluskan | sonnet | medium |
+| **Naik taraf** | opus | high |
+
+- **Naik taraf** hanya jika: agent tulis `PERLU NAIK TARAF`; QC gagal kali kedua; Pengarah tak setuju dengan QC; atau pengguna minta.
+  Hantar bahagian yang bermasalah sahaja, bukan ulang semua. Beritahu pengguna sebabnya dalam satu ayat.
+- Jangan guna `xhigh`/`max` atau `fable` kecuali pengguna minta. Jangan turunkan QC bawah jadual ini untuk jimat.
+- Kerja yang tool boleh buat (LUFS, potongan, frame sesat) → jalankan tool, jangan panggil agent untuk itu.
+- Beri agent **laluan fail**, bukan salinan isi. Transkrip dan contact sheet dibuat sekali, diguna semula.
+- Pembetulan kecil: kumpul semua komen, betulkan sekali, QC sekali.
+
 ### 🔁 Aliran 4 pusingan (R103)
 
 Ikut jadual **"Aliran 4 pusingan"** di atas `editing-styles/SOP.md` — ia menang jika bercanggah dengan urutan lama di bawah:
